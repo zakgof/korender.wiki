@@ -1,9 +1,9 @@
 Billboards are quads which normals are always facing the camera.
 
-In order to render a billboard, add `Billboard` functional declaration into your `Frame` context, which applies a build-in billboard shader:
+In order to render a billboard, add `Billboard` functional declaration into your `Frame` context, which applies a built-in billboard shader:
 
 ````kotlin
-Billboard(
+Billboard (
     standardUniforms {
         xscale = 2.0f
         yscale = 2.0f
