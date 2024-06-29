@@ -1,5 +1,7 @@
 Korender supports basic on-screen rendering of texts and images. They can react to touch events (mouse events on desktop) so they can work as basic widgets.
 
+## Containers, Elements and Fillers
+
 Elements can be positioned on screen using containers - columns and rows - and fillers. Filler consumes the rest of the available horizontal space in a row, or vertical space in a column. If multiple fillers appear in a container, they share the available space equally. 
 
 ````kotlin
@@ -20,3 +22,33 @@ Frame {
 }
 ````
 In the above example, the text "LEFT TOP" appears in the left top corner, and the text "RIGHT TOP" appears in the right top corner; in the bottom of the screen the image "/bottom.png" from classpath is rendered, centered horizontally.
+
+### Element parameters
+
+Image:
+- imageResource: image file classpath
+- width: width in pixels
+- height: height in pixels
+- onTouch: touch event handler
+
+Text:
+- text: string to display (ASCII only)
+- id: object used for identification of the element in the tree, must be unique
+- fontResource: classpath of the ttf file
+- color: text color
+- onTouch: touch event handler
+
+### Touch handlers
+
+Touch handlers allow to react on touch event happening within the widget's screen rectangle. Touch event contains event type (`Up`, `Down` or `Move`) and event coordinates on screen.
+To handle click events, use the `onClick` helper:
+````kotlin
+Image(
+    ....
+    onTouch = {
+        onClick(it) {
+            // Handle click here 
+        }
+    }
+)
+```` 
